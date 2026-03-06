@@ -1,12 +1,13 @@
-import ElioApi from './index.js'
+import { ElioApi } from './index.js'
 
 const api = new ElioApi({ port: 3000 })
 
-api.get('/ping', async () => {
-  return { pong: true }
+// register routes directly on express app
+api.app.get('/ping', async (req, res) => {
+  res.json({ pong: true })
 })
 
-api.get('/hello', (req, res) => {
+api.app.get('/hello', (req, res) => {
   res.json({ hello: 'world' })
 })
 

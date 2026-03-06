@@ -1,5 +1,5 @@
 {
-  "name": "elio-express-bundle",
+  "name": "elioapi",
   "version": "1.0.0",
   "description": "Utils for API with Express.js",
   "files": [
@@ -17,26 +17,26 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --watch example.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/encarbassot/elio-express-bundle.git"
+    "url": "git+https://github.com/encarbassot/elioapi.git"
   },
   "author": "encarbassot",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/encarbassot/elio-express-bundle/issues"
+    "url": "https://github.com/encarbassot/elioapi/issues"
   },
-  "homepage": "https://github.com/encarbassot/elio-express-bundle#readme",
+  "homepage": "https://github.com/encarbassot/elioapi#readme",
   "dependencies": {
-
     "bcrypt": "^5.1.1",
     "dotenv": "^17.3.1",
     "ejs": "^3.1.10",
     "express": "^5.2.1",
     "joi": "^18.0.2",
     "jsonwebtoken": "^9.0.3",
+    "moment": "^2.30.1",
     "mysql2": "^3.17.2",
     "nodemailer": "^6.9.14"
   }
