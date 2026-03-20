@@ -1,4 +1,8 @@
-# elio-express-bundle
+# elioapi
+
+In the era we’re in—where computing is so advanced—it matters more for a language to be user-friendly than whether it is 100% optimal or only reaches 95%. We all know you’re going to ask ChatGPT to help you program X, which is why we’ve made this file [ELIOAPI_FOR_COPILOT.md](ELIOAPI_FOR_COPILOT.md). You’d better understand what GPT is telling you. And with elioapi, you can be sure you won’t compromise either efficiency or security.
+
+
 
 A comprehensive bundle of utilities and middleware for building robust and professional APIs with Express.js. This package consolidates common functionalities like request management, JWT authentication, database interactions (MySQL), validation, email services, and console utilities into a single, easy-to-use library.
 
@@ -17,7 +21,7 @@ A comprehensive bundle of utilities and middleware for building robust and profe
 ## Installation
 
 ```bash
-npm install elio-express-bundle
+npm install elioapi
 ```
 
 ## Dependencies
@@ -35,7 +39,7 @@ npm install express joi jsonwebtoken mysql2 dotenv
 Import the necessary components from the bundle:
 
 ```javascript
-import { requestManager, ElioDB, jwtVerify, validateRequest, c, createAsciiBox, ERROR } from 'elio-express-bundle';
+import { requestManager, ElioDB, jwtVerify, validateRequest, c, createAsciiBox, ERROR } from 'elioapi';
 import express from 'express';
 import Joi from 'joi';
 import dotenv from 'dotenv';
@@ -81,16 +85,7 @@ app.listen(3000, () => {
 
 ```
 
-### API Reference
 
-Detailed API documentation is available through JSDoc comments within the source code. You can generate HTML documentation using tools like JSDoc.
 
-## Contribution
+# WHY chained middleware?
 
-Contributions are welcome! Please feel free to submit pull requests or open issues.
-
-## License
-
-ISC License - Copyright (c) 2026 encarbassot
-
-```

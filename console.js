@@ -114,27 +114,15 @@ const COLOR_CODES = {
 
 
 
-
-export function c(...args){
-  if(args.length % 2 == 0){
-    const pairs = []
-    for(let i=0;i<args.length;i+=2){
-      pairs.push([args[i], args[i+1]])
-    }
-    console.log(...pairs.map(([color, text])=> color(color, text)))
-  }
-}
-
-
 /**
  * 
  * @param {string} color
  * @param {string} text 
  * @returns 
  */
-export function color(color_, text = "") {
+export function c(color_, text = "") {
     if(!color_) return text;
-    const colorElement = color_?.toLowerCase() || "reset";
+    const color = color_?.toLowerCase() || "reset";
     
     //ALIAS
     COLOR_CODES.r = COLOR_CODES.red
@@ -144,10 +132,10 @@ export function color(color_, text = "") {
     COLOR_CODES.w = COLOR_CODES.white
   
     if (text === "") {
-      return COLOR_CODES[colorElement]
+      return COLOR_CODES[color]
     }
   
-    const prefix = COLOR_CODES[colorElement] || COLOR_CODES.reset;
+    const prefix = COLOR_CODES[color] || COLOR_CODES.reset;
     const suffix = COLOR_CODES.reset;
   
     return `${prefix}${text}${suffix}`;
@@ -188,7 +176,7 @@ export function color(color_, text = "") {
     text,  
   {
     leftMargin = 0, 
-    colorElement = undefined, 
+    color = undefined, 
     
     title = "",
     titleColor=undefined,
@@ -201,8 +189,6 @@ export function color(color_, text = "") {
     
     borderColor=undefined,
     customBorders={}, //border charset
-
-    log=true, //auto log to console
   }) {
     
     const titleProps = {text:title, textColor:titleColor, textCenter:titleCenter, textLengthPriority:titleLengthPriority}
@@ -215,15 +201,15 @@ export function color(color_, text = "") {
     }
 
     const innerPadding = 1 //1 space in left and one for right
-    const borderColorStr = color(borderColor, borders.v)
-    const resetColor = color("reset")
-    const textColor = colorElement ? color(colorElement) : ""
+    const borderColorStr = c(borderColor, borders.v)
+    const resetColor = c("reset")
+    const textColor = color ? c(color) : ""
     
     let {squaredLines, maxLength} = _squareText({text}); // array of strings with equal length
 
     // TOP AND BOTTOM BORDER
     const boxWidth = maxLength + (innerPadding * 2) + 2 //2 for vertical side borders
-    const topBorder = createHorizontalAsciiLine({length: boxWidth, position:"TOP", colorElement:borderColor, customBorders:borders, ...titleProps});
+    const topBorder = createHorizontalAsciiLine({length: boxWidth, position:"TOP", color:borderColor, customBorders:borders, ...titleProps});
     if(titleLengthPriority){
       const topLen = _realLength(topBorder)
       footerProps.length = topLen
@@ -231,7 +217,7 @@ export function color(color_, text = "") {
       squaredLines = _sl
       maxLength = _ml
     }
-    const bottomBorder = createHorizontalAsciiLine({length: boxWidth, position:"BOTTOM", colorElement:borderColor, customBorders:borders, ...footerProps});
+    const bottomBorder = createHorizontalAsciiLine({length: boxWidth, position:"BOTTOM", color:borderColor, customBorders:borders, ...footerProps});
     
     //CONTENT add vertical borders and padding
     const leftPaddingStr = ' '.repeat(innerPadding);
@@ -241,9 +227,7 @@ export function color(color_, text = "") {
     });
     
     const leftMarginStr = " ".repeat(leftMargin)
-    const result = [topBorder, ...content, bottomBorder].map(x=>leftMarginStr+x).join('\n');
-    if(log) console.log(result)
-    return result;
+    return [topBorder, ...content, bottomBorder].map(x=>leftMarginStr+x).join('\n');
   }
 
 
@@ -255,14 +239,14 @@ export function color(color_, text = "") {
   function _squareText({
     text,
     length = undefined,
-    colorElement=undefined,
+    color=undefined,
   }) {
     const _lines = typeof text === "string" ? text.split("\n") : text;
     const lines = _lines.flatMap(line=> line.split("\n"))
     const maxLength = lines.reduce((acc, v) => Math.max(acc, _realLength(v)), 0)
     const finalLength = length || maxLength
 
-    const coloredLines = colorElement ? lines.map(line => color(colorElement, line)) : lines;
+    const coloredLines = color ? lines.map(line => c(color, line)) : lines;
     const result = coloredLines.map(line=> line + " ".repeat(finalLength - _realLength(line)))
 
 
@@ -308,7 +292,7 @@ export function color(color_, text = "") {
     length=0,
     position="HORIZONTAL",
     leftPadding = 0,
-    colorElement = "reset",
+    color = "reset",
     customBorders={},
     textColor=undefined,
     textCenter=true,
@@ -333,11 +317,11 @@ export function color(color_, text = "") {
     if (!rawText) {
       const innerLength = Math.max(0, length - 2);
       const line =
-        color(colorElement) +
+        c(color) +
         borderL +
         horizontal.repeat(innerLength) +
         borderR +
-        color("reset");
+        c("reset");
   
       return leftMarginStr + line;
     }
@@ -413,10 +397,10 @@ export function color(color_, text = "") {
     }
 
     const line =
-      color(colorElement, borderL +horizontal.repeat(leftFill)) +
-      color(textColor, cleanTitle) +
-      color(colorElement,horizontal.repeat(rightFill)) +
-      color(colorElement, borderR)
+      c(color, borderL +horizontal.repeat(leftFill)) +
+      c(textColor, cleanTitle) +
+      c(color,horizontal.repeat(rightFill)) +
+      c(color, borderR)
 
     return leftMarginStr + line;
 
@@ -497,7 +481,7 @@ export function color(color_, text = "") {
     
     if (OPT.borderColor) {
       for (const key in BORDERS) {
-        BORDERS[key] = color(OPT.borderColor,BORDERS[key]);
+        BORDERS[key] = c(OPT.borderColor,BORDERS[key]);
       }
     }
     
@@ -558,9 +542,9 @@ export function color(color_, text = "") {
         //cell
         let content = padh + str + " ".repeat(endPad) + padh
         if(i===0 && OPT.headerColor){
-          content = color(OPT.headerColor,content)
+          content = c(OPT.headerColor,content)
         }else if(OPT.cellColor){
-          content = color(OPT.cellColor,content)
+          content = c(OPT.cellColor,content)
         } else{
           // content = c(COLOR_CODES[colors[i][j]], content)
           content = COLOR_CODES[colors[i][j]] + content

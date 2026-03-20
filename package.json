@@ -17,7 +17,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "node --watch example.js"
+    "example": "node --watch example/example.js"
   },
   "repository": {
     "type": "git",
@@ -31,6 +31,8 @@
   "homepage": "https://github.com/encarbassot/elioapi#readme",
   "dependencies": {
     "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "ejs": "^3.1.10",
     "express": "^5.2.1",
@@ -39,5 +41,35 @@
     "moment": "^2.30.1",
     "mysql2": "^3.17.2",
     "nodemailer": "^6.9.14"
+  },
+  "keywords": [
+    "elioapi",
+    "express",
+    "framework",
+    "sinatra",
+    "web",
+    "http",
+    "rest",
+    "restful",
+    "router",
+    "app",
+    "api"
+  ],
+  "exports": {
+    ".": {
+      "import": "./index.js"
+    },
+    "./frontend": {
+      "import": "./frontend/index.js"
+    },
+    "./shared": {
+      "import": "./index.js"
+    },
+    "./backend": {
+      "import": "./index.js"
+    },
+    "./models/ElioUser.js": {
+      "import": "./models/ElioUser.js"
+    }
   }
 }
