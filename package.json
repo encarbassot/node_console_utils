@@ -1,0 +1,50 @@
+{
+  "name": "@muralink/console",
+  "version": "0.1.0",
+  "description": "La consola bonita de Muralink: vista de pasos con barra, cajas, preguntas y QR en el terminal. Sin dependencias; adaptador para scripts de Node y binarios para bash.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "default": "./dist/node.js"
+    },
+    "./contract": {
+      "types": "./dist/contract.d.ts",
+      "default": "./dist/contract.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    }
+  },
+  "bin": {
+    "steps": "./bin/steps.mjs",
+    "mtui": "./bin/mtui.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.checks.json && node scripts/run-checks.mjs",
+    "check:dist": "npm run build && git diff --exit-code -- dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.2"
+  },
+  "license": "AGPL-3.0-or-later"
+}
