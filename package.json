@@ -46,5 +46,9 @@
     "@types/node": "^22.10.0",
     "typescript": "^5.9.2"
   },
-  "license": "AGPL-3.0-or-later"
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/encarbassot/beautyConsole.git"
+  }
 }

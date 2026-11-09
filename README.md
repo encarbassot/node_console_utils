@@ -14,7 +14,7 @@ entero (teclas, celdas, diferencias, pantallas) con el que está hecho `orcheste
 ## Instalar
 
 ```bash
-npm i github:encarbassot/<repo>      # o una ruta: npm i ../console-kit
+npm i github:encarbassot/beautyConsole      # o una ruta: npm i ../console-kit
 ```
 
 Al clonar el repo no hace falta compilar: `dist/` va incluido, y `bin/steps.mjs` funciona directamente.
